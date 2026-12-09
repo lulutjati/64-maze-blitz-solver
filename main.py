@@ -42,10 +42,11 @@ import os
 
 # Translation table for the padded grid: '#' -> 0 (wall), anything else
 # ('.', 'S', 'E') -> 1 (open). The padded grid holds only those four
-# characters, so the table is exact.
-_TAB = bytearray(b"\x01" * 256)
-_TAB[ord("#")] = 0
-TAB = bytes(_TAB)
+# characters, so the table is exact. (Revision pass, 9 Dec 2026: the table
+# is now built in one expression instead of patching a bytearray in two
+# steps — the resulting 256-byte table is identical, verified by the
+# public examples and the random-maze oracle below.)
+TAB = bytes(0 if i == ord("#") else 1 for i in range(256))
 
 INF = 1 << 30
 
